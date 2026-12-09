@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/500.css";
+@import "@fontsource/hind-siliguri/600.css";
+@import "@fontsource-variable/nunito";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@theme {
+  --font-sans: "Nunito Variable", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ink: #1e1b4b;
+  --color-paper: #f8f7ff;
+  --color-brand: #4338ca;
+  --color-brand-dark: #312e81;
+  --color-electric: #2563eb;
+  --color-sun: #f97316;
+  --color-leaf: #16a34a;
+  --color-grape: #7c3aed;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+html[data-bigtext="1"] { font-size: 19px; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body { min-height: 100dvh; line-height: 1.6; }
+:focus-visible { outline: 3px solid #f97316; outline-offset: 2px; border-radius: 6px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+.cm-editor { border-radius: 12px; border: 2px solid #c7d2fe; font-size: 15px; background: white; }
+.cm-editor.cm-focused { outline: 3px solid #f97316; outline-offset: 1px; }
+.cm-scroller { font-family: var(--font-mono) !important; }
+
+@keyframes pop { 0% { transform: scale(.85); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.pop { animation: pop .25s ease-out; }
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-5px) } 75% { transform: translateX(5px) } }
+.shake { animation: shake .3s; }
+
+@media print {
+  header, footer, nav, .no-print, [aria-live="polite"][role="status"] { display: none !important; }
+  html { background: white; }
+  main { padding: 0 !important; max-width: none !important; }
+}
