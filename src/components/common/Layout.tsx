@@ -114,6 +114,7 @@ export function Layout() {
           </div>
           <p>{x('বাড়ির বড়দের জন্য: Parent View দেখো। ব্যাখ্যা: band/সঠিকতা সংখ্যা শুধু অনুশীলনের অনুমান।', 'For grown-ups: see Parent View. Scores are practice feedback, not official grades.')}</p>
         </div>
+        <p className="border-t border-indigo-100 py-3 text-center text-xs text-indigo-900/70">&copy; {new Date().getFullYear()} SkillDev Academy. {x('সর্বস্বত্ব সংরক্ষিত।', 'All rights reserved.')}</p>
       </footer>
       <Toasts />
     </div>
