@@ -66,7 +66,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-indigo-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2">
           <Link to="/" className="flex items-center gap-2 font-extrabold text-indigo-900">
-            <img src={`${import.meta.env.BASE_URL}skilldev-logo-horizontal.png`} alt="SkillDev Academy" width={130} height={36} className="h-9 w-auto" decoding="async" />
+            <img src={`${import.meta.env.BASE_URL}skilldev-icon.png`} alt="SkillDev Academy" width={40} height={40} className="h-10 w-10" decoding="async" />
           </Link>
           <nav aria-label="Main" className="ml-4 hidden items-center gap-1 lg:flex">
             {primary.map((n) => (
